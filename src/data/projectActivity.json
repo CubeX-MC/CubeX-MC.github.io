@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T07:59:10.191Z",
+  "updatedAt": "2026-12-02T09:36:13.836Z",
   "projects": [
     {
       "name": "Regions",
@@ -7,7 +7,7 @@
       "url": "https://github.com/CubeX-MC/Regions",
       "description": "CubeX Regions - 区域管理插件(模板、模式与裁判队)",
       "defaultBranch": "main",
-      "pushedAt": "2026-11-30T07:43:33Z",
+      "pushedAt": "2026-12-01T21:12:03Z",
       "updatedAt": "2026-10-13T13:09:42Z"
     },
     {
