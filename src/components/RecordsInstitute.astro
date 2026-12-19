@@ -4,7 +4,7 @@ const en = locale === 'en';
 const t = (zh: string, english: string) => en ? english : zh;
 import rawTargets from '../data/serverRecordTargets.json';
 
-const targets = rawTargets.map((target) => ({ ...target, name: en && target.name === '清屿服' ? 'QingYu' : target.name }));
+const targets = rawTargets.map((target) => ({ ...target, name: en && target.name === '清屿服' ? 'QIsland' : target.name }));
 import recordsData from '../data/serverRecords.json';
 
 const formatDateTime = (value: string | null) => {

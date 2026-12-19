@@ -106,8 +106,9 @@ const alternateLocale = en ? 'zh-CN' : 'en';
             <span class="nav-label">GitHub</span>
           </a>
           {hasTranslation && (
-            <a class="nav-item" href={localizePath(currentPath, alternateLocale)} lang={alternateLocale} hreflang={alternateLocale} data-language-switch>
-              {en ? '中文' : 'English'}
+            <a class="nav-item" href={localizePath(currentPath, alternateLocale)} lang={alternateLocale} hreflang={alternateLocale} aria-label={en ? '切换到中文' : 'Switch to English'} data-language-switch>
+              <span class="nav-label">{en ? '中文' : 'English'}</span>
+              <span class="nav-code language-code" aria-hidden="true">{en ? '中' : 'EN'}</span>
             </a>
           )}
         </nav>
@@ -331,7 +332,15 @@ const alternateLocale = en ? 'zh-CN' : 'en';
         color: var(--mark);
       }
 
+      .language-code {
+        display: none;
+      }
+
       @media (max-width: 720px) {
+        .masthead-inner {
+          gap: 8px;
+        }
+
         .mark-en,
         .nav-label {
           display: none;
@@ -343,6 +352,18 @@ const alternateLocale = en ? 'zh-CN' : 'en';
 
         .nav-item {
           padding: 5px 7px;
+        }
+
+        [data-language-switch] {
+          align-items: center;
+          justify-content: center;
+          min-width: 32px;
+          min-height: 36px;
+          flex-shrink: 0;
+        }
+
+        .language-code {
+          display: inline;
         }
       }
     </style>

@@ -94,9 +94,9 @@ export const servers: Server[] = [
   },
   {
     name: '清屿服',
-    subtitle: '生电服务器 · QingYu',
+    subtitle: '生电服务器 · QIsland',
     description: '面向生电（技术向生存）玩法的服务器，同时开放 Java 版与基岩版入口。主服之外另设一个与主服同种子的测试服，方便在正式建造前验证机器与红石设计；两个服务器都提供网页地图。主服上 Java 与基岩版的同 ID 账号数据互通，测试服是否互通请留意后续公告。',
-    ip: 'mc.aqcraft.cn',
+    ip: '202.189.10.108:20577',
     links: [
       { label: '官网', url: 'https://www.aqcraft.cn' },
       { label: '封禁系统', url: 'https://ban.aqcraft.cn' },
@@ -110,8 +110,8 @@ export const servers: Server[] = [
       {
         name: '生电服',
         addresses: [
-          { label: '主服', edition: 'JE', host: 'mc.aqcraft.cn', versions: '1.20 – 26.3' },
-          { label: '主服', edition: 'BE', host: '202.189.10.108', port: 20577, versions: '26.0 – 26.51' },
+          { label: '主服', edition: 'JE', host: '202.189.10.108', port: 20577, versions: '1.20 – 26.3' },
+          { label: '主服', edition: 'BE', host: '202.189.10.108', port: 20243, versions: '26.0 – 26.51' },
           { label: '测试服', edition: 'JE', host: 'test.aqcraft.cn', versions: '1.20 – 26.3' },
           { label: '测试服', edition: 'BE', host: '202.189.10.109', port: 30187, versions: '26.0 – 26.51' },
         ],
