@@ -10,6 +10,11 @@ const astroPrerenderEntry = fileURLToPath(
 
 export default defineConfig({
   site: 'https://cubexmc.org',
+  i18n: {
+    defaultLocale: 'zh-CN',
+    locales: ['zh-CN', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   vite: {
     plugins: [tailwindcss()],
     resolve: {

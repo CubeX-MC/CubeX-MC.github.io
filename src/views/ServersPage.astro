@@ -1,0 +1,10 @@
+---
+import InstituteLayout from '../layouts/InstituteLayout.astro';
+import ServersInstitute from '../components/ServersInstitute.astro';
+import Guestbook from '../components/Guestbook.astro';
+---
+
+<InstituteLayout title={Astro.currentLocale === 'en' ? 'Server Archive · CubeX Research Institute' : '服务器档案 · CubeX 研究院'} section="SRV">
+  <ServersInstitute />
+  <Guestbook />
+</InstituteLayout>

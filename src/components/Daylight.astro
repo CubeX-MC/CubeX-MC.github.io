@@ -15,11 +15,13 @@
 </div>
 
 <script>
+  const locale = document.documentElement.lang;
+  const en = locale === 'en';
   const LEVELS = 16; // Minecraft's light levels, 0–15.
   const CELL = 22; // CSS px per lit cell.
   const PEAK_ALPHA = 0.085; // Ceiling, so body text contrast never suffers.
 
-  const clock = new Intl.DateTimeFormat('zh-CN', {
+  const clock = new Intl.DateTimeFormat(locale, {
     timeZone: 'Asia/Shanghai',
     hour: '2-digit',
     minute: '2-digit',
@@ -64,7 +66,7 @@
         b: 90 + altitude * 70,
         strength: 0.42 + altitude * 0.58,
         level: Math.round(4 + altitude * 11),
-        phase: t < 8 ? '拂晓' : t < 11 ? '上午' : t < 14 ? '正午' : t < 17 ? '午后' : '黄昏',
+        phase: t < 8 ? (en ? 'Dawn' : '拂晓') : t < 11 ? (en ? 'Morning' : '上午') : t < 14 ? (en ? 'Noon' : '正午') : t < 17 ? (en ? 'Afternoon' : '午后') : (en ? 'Dusk' : '黄昏'),
       };
     }
 
@@ -80,7 +82,7 @@
       b: 185,
       strength: 0.2 + altitude * 0.24,
       level: Math.round(altitude * 3),
-      phase: '夜',
+      phase: (en ? 'Night' : '夜'),
     };
   };
 
@@ -122,7 +124,7 @@
     // Print the reading with the colophon's other measurements.
     const reading = document.querySelector('[data-daylight-reading]');
     if (reading) {
-      reading.textContent = `${s.phase} · 光照 ${s.level} · ${clock.format(new Date())}`;
+      reading.textContent = `${s.phase} · ${en ? 'Light' : '光照'} ${s.level} · ${clock.format(new Date())}`;
     }
   };
 

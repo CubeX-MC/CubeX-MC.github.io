@@ -1,4 +1,5 @@
 ---
+const en = Astro.currentLocale === 'en';
 ---
 
 <section id="guestbook" class="shell block guestbook">
@@ -6,9 +7,9 @@
   <div class="block-head">
     <div>
       <p class="label">Guestbook</p>
-      <h2 class="block-title">留言板</h2>
+      <h2 class="block-title">{en ? 'Guestbook' : '留言板'}</h2>
     </div>
-    <p class="block-note">有什么想说的？留下你的足迹。讨论托管在 GitHub Discussions。</p>
+    <p class="block-note">{en ? 'Have something to say? Leave a note. Comments are hosted on GitHub Discussions.' : '有什么想说的？留下你的足迹。讨论托管在 GitHub Discussions。'}</p>
   </div>
 
   <div class="guestbook-frame">
@@ -47,7 +48,7 @@
     s.setAttribute('data-emit-metadata', '0');
     s.setAttribute('data-input-position', 'bottom');
     s.setAttribute('data-theme', 'https://cubexmc.org/giscus-theme.css');
-    s.setAttribute('data-lang', 'zh-CN');
+    s.setAttribute('data-lang', document.documentElement.lang === 'en' ? 'en' : 'zh-CN');
     s.setAttribute('crossorigin', 'anonymous');
     s.async = true;
     document.querySelector('.giscus')?.parentNode?.appendChild(s);

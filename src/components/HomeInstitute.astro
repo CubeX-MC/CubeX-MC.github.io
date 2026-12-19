@@ -1,6 +1,11 @@
 ---
+import { isEnglish, localizePath } from '../i18n/routing';
+import { localizedServers } from '../i18n/servers';
+const en = isEnglish(Astro.currentLocale);
+const servers = localizedServers(Astro.currentLocale);
+const text = (zh: string, english: string) => en ? english : zh;
 import claimData from '../../public/merge_residence_map/claims.json';
-import { servers } from '../data/servers';
+
 import { projects } from '../data/projects';
 import { people } from '../data/members';
 import { timeline } from '../data/timeline';
@@ -61,26 +66,26 @@ const plateOf = (group: 'zm1' | 'zm2') => {
 };
 
 const plates = [
-  { ...plateOf('zm2'), no: '01a', title: '二周目', note: '保留原坐标，坐落在世界原点附近。' },
-  { ...plateOf('zm1'), no: '01b', title: '一周目', note: '整体平移后并入，领地统一加上 zm1 前缀。' },
+  { ...plateOf('zm2'), no: '01a', title: text('二周目', 'Season Two'), note: text('保留原坐标，坐落在世界原点附近。', 'Kept at its original coordinates near the world origin.') },
+  { ...plateOf('zm1'), no: '01b', title: text('一周目', 'Season One'), note: text('整体平移后并入，领地统一加上 zm1 前缀。', 'Moved as a whole; all claim names now start with zm1.') },
 ];
 
-const kFormat = (value: number) => `${Math.round(value / 1000).toLocaleString()}k`;
+const kFormat = (value: number) => `${Math.round(value / 1000).toLocaleString(Astro.currentLocale)}k`;
 
 const totalPeople = people.reduce((sum, section) => sum + section.members.length, 0);
 const liveServers = servers.filter((s) => s.ip);
 
 const contents = [
-  { code: 'SRV', href: '/servers', name: '服务器档案', desc: `${servers.length} 条线路的持续观测记录` },
-  { code: 'PRJ', href: '/projects', name: '项目档案', desc: `${projects.length} 项插件、工具与平台` },
-  { code: 'COM', href: '/community', name: '社区网络', desc: `入口、成员与贡献者，共 ${totalPeople} 人收录` },
-  { code: 'HIS', href: '/about', name: '我们的故事', desc: `${timeline.length} 个阶段，从 Commune 到研究院` },
+  { code: 'SRV', href: '/servers', name: text('服务器档案', 'Server Archive'), desc: text(`${servers.length} 条线路的持续观测记录`, `${servers.length} servers tracked`) },
+  { code: 'PRJ', href: '/projects', name: text('项目档案', 'Project Archive'), desc: text(`${projects.length} 项插件、工具与平台`, `${projects.length} plugins, tools, and platforms`) },
+  { code: 'COM', href: '/community', name: text('社区网络', 'Community Network'), desc: text(`入口、成员与贡献者，共 ${totalPeople} 人收录`, `Community links and profiles of ${totalPeople} members and contributors`) },
+  { code: 'HIS', href: '/about', name: text('我们的故事', 'Our Story'), desc: text(`${timeline.length} 个阶段，从 Commune 到研究院`, `${timeline.length} chapters, from the Commune to the Institute`) },
 ];
 
 const instruments = [
-  { code: 'L', href: '/lookup', name: '服务器查询', desc: '任意 Java 版服务器的状态与在线人数' },
-  { code: 'R', href: '/records', name: '人数纪录', desc: '在线人数历史曲线与峰值' },
-  { code: 'M', href: '/map', name: '存档合并', desc: '一二周目合并后的领地可视化' },
+  { code: 'L', href: '/lookup', name: text('服务器查询', 'Server Lookup'), desc: text('任意 Java 版服务器的状态与在线人数', 'Status and player counts for any Java Edition server') },
+  { code: 'R', href: '/records', name: text('人数纪录', 'Player Records'), desc: text('在线人数历史曲线与峰值', 'Player count history and peaks') },
+  { code: 'M', href: '/map', name: text('存档合并', 'World Merge'), desc: text('一二周目合并后的领地可视化', 'A map of land claims after the first two seasons were merged') },
 ];
 ---
 
@@ -88,23 +93,23 @@ const instruments = [
   <header class="shell plate masthead-plate">
     <div class="plate-head">
       <p class="label">Cubex Research Institute</p>
-      <p class="label-cn">自 2021 年 11 月持续运行</p>
+      <p class="label-cn">{text('自 2021 年 11 月持续运行', 'Running since November 2021')}</p>
     </div>
 
     <h1 class="wordmark">CUBEX</h1>
-    <p class="wordmark-zh">方块叉研究院</p>
+    <p class="wordmark-zh">{text('方块叉研究院', 'Research Institute')}</p>
 
     <p class="lede">
-      有好多方块的服务器。起源于 WolfX Commune 社区，现在统一归纳在 CubeX 品牌下。
+      {text(`有好多方块的服务器。起源于 WolfX Commune 社区，现在统一归纳在 CubeX 品牌下。
       我们探索养老服、RPG 商业服、生电服等不同模式，开发维护着自己的插件生态，
-      始终在寻找 Minecraft 服务器的更多可能性。
+      始终在寻找 Minecraft 服务器的更多可能性。`, 'Lots of blocks, lots of ways to play. Born in the WolfX Commune community, our servers now share the CubeX name. We explore relaxed survival, RPGs, and technical Minecraft, and build and maintain our own plugins.')}
     </p>
 
     <dl class="tally">
-      <div><dt>服务器</dt><dd>{servers.length}</dd></div>
-      <div><dt>项目</dt><dd>{projects.length}</dd></div>
-      <div><dt>成员</dt><dd>{totalPeople}</dd></div>
-      <div><dt>领地</dt><dd>{claims.length.toLocaleString()}</dd></div>
+      <div><dt>{text('服务器', 'Servers')}</dt><dd>{servers.length}</dd></div>
+      <div><dt>{text('项目', 'Projects')}</dt><dd>{projects.length}</dd></div>
+      <div><dt>{text('成员', 'Members')}</dt><dd>{totalPeople}</dd></div>
+      <div><dt>{text('领地', 'Claims')}</dt><dd>{claims.length.toLocaleString(Astro.currentLocale)}</dd></div>
     </dl>
   </header>
 
@@ -113,7 +118,7 @@ const instruments = [
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <p class="label">Fig. 01 · Merged World</p>
-      <p class="label-cn">共 {claims.length.toLocaleString()} 块领地</p>
+      <p class="label-cn">{text(`共 ${claims.length.toLocaleString(Astro.currentLocale)} 块领地`, `${claims.length.toLocaleString(Astro.currentLocale)} land claims`)}</p>
     </div>
 
     <div class="plates">
@@ -123,7 +128,7 @@ const instruments = [
             <svg
               viewBox={`0 0 ${CANVAS} ${CANVAS}`}
               role="img"
-              aria-label={`${plate.title}领地分布，共 ${plate.count} 块`}
+              aria-label={text(`${plate.title}领地分布，共 ${plate.count} 块`, `${plate.title} land claim map, ${plate.count} claims`)}
               preserveAspectRatio="xMidYMid meet"
             >
               <g class={plate.group === 'zm1' ? 'plot plot-1' : 'plot plot-2'}>
@@ -136,7 +141,7 @@ const instruments = [
           <figcaption>
             <span class="label">Fig. {plate.no}</span>
             <span class="plate-name">{plate.title}</span>
-            <span class="plate-stat data">{plate.count} 块 · 跨度 {kFormat(plate.span)}</span>
+            <span class="plate-stat data">{text(`${plate.count} 块 · 跨度 ${kFormat(plate.span)}`, `${plate.count} claims · span ${kFormat(plate.span)}`)}</span>
             <span class="plate-note">{plate.note}</span>
           </figcaption>
         </figure>
@@ -144,8 +149,8 @@ const instruments = [
     </div>
 
     <p class="figure-text figure-foot">
-      两个周目在合并后的世界里相距约 5 万格，因此分开制版。密集处是大家真正住下来的地方，
-      零散的点是有人走得足够远。<a href="/map" class="row-action">打开完整地图 ↗</a>
+      {text(`两个周目在合并后的世界里相距约 5 万格，因此分开制版。密集处是大家真正住下来的地方，
+      零散的点是有人走得足够远。`, 'The two seasons are about 50,000 blocks apart in the merged world, so each has its own panel. Clusters show where players settled; isolated dots show how far some ventured. ')}<a href="/map" class="row-action">{text('打开完整地图 ↗', 'Open the full map ↗')}</a>
     </p>
   </section>
 
@@ -153,16 +158,16 @@ const instruments = [
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <p class="label">Now</p>
-      <p class="label-cn" data-live-note>正在查询…</p>
+      <p class="label-cn" data-live-note>{text('正在查询…', 'Checking servers…')}</p>
     </div>
 
     <ol class="index index-home">
       {liveServers.map((server) => (
         <li data-probe={server.ip}>
-          <a href="/servers" class="index-link">
+          <a href={localizePath('/servers', Astro.currentLocale)} class="index-link">
             <span class="index-name">{server.name}</span>
             <span class="index-meta data">{server.ip}</span>
-            <span class="state is-dark" data-state>查询中</span>
+            <span class="state is-dark" data-state>{text('查询中', 'Checking')}</span>
             <span class="index-tail data" data-count>—</span>
           </a>
         </li>
@@ -176,7 +181,7 @@ const instruments = [
     <ul class="tools">
       {contents.map((item) => (
         <li>
-          <a href={item.href}>
+          <a href={localizePath(item.href, Astro.currentLocale)}>
             <span class="tool-code">{item.code}</span>
             <span class="tool-name">{item.name}</span>
             <span class="tool-desc">{item.desc}</span>
@@ -189,7 +194,7 @@ const instruments = [
     <ul class="tools">
       {instruments.map((item) => (
         <li>
-          <a href={item.href}>
+          <a href={localizePath(item.href, Astro.currentLocale)}>
             <span class="tool-code">{item.code}</span>
             <span class="tool-name">{item.name}</span>
             <span class="tool-desc">{item.desc}</span>
@@ -347,6 +352,7 @@ const instruments = [
 </style>
 
 <script>
+  const en = document.documentElement.lang === 'en';
   const probes = Array.from(document.querySelectorAll<HTMLElement>('[data-probe]'));
   const note = document.querySelector('[data-live-note]');
   let settled = 0;
@@ -355,11 +361,11 @@ const instruments = [
     settled += 1;
     if (note && settled === probes.length) {
       const live = document.querySelectorAll('.index-home .state.is-live').length;
-      note.textContent = `${live}/${probes.length} 条在线`;
+      note.textContent = (en ? `${live}/${probes.length} online` : `${live}/${probes.length} 条在线`);
     }
   };
 
-  if (probes.length === 0 && note) note.textContent = '无可查询条目';
+  if (probes.length === 0 && note) note.textContent = (en ? 'No servers to check' : '无可查询条目');
 
   probes.forEach(async (row) => {
     const ip = row.dataset.probe;
@@ -374,7 +380,7 @@ const instruments = [
       const online = Boolean(data.online);
 
       if (state) {
-        state.textContent = online ? '在线' : '离线';
+        state.textContent = online ? (en ? 'Online' : '在线') : (en ? 'Offline' : '离线');
         state.classList.remove('is-dark', 'is-live');
         state.classList.add(online ? 'is-live' : 'is-dark');
       }
@@ -382,7 +388,7 @@ const instruments = [
         count.textContent = online ? `${data.players?.online ?? 0}/${data.players?.max ?? 0}` : '—';
       }
     } catch {
-      if (state) state.textContent = '未知';
+      if (state) state.textContent = (en ? 'Unknown' : '未知');
     } finally {
       finish();
     }

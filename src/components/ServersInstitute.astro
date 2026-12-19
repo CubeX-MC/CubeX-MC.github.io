@@ -1,10 +1,15 @@
 ---
-import { servers, bedrockAddUrl, addressText } from '../data/servers';
+import { isEnglish } from '../i18n/routing';
+import { localizedServers } from '../i18n/servers';
+const en = isEnglish(Astro.currentLocale);
+const servers = localizedServers(Astro.currentLocale);
+const text = (zh: string, english: string) => en ? english : zh;
+import { bedrockAddUrl, addressText } from '../data/servers';
 
 const statusConfig: Record<string, { label: string; tone: string }> = {
-  online: { label: '在线', tone: 'is-live' },
-  offline: { label: '离线', tone: 'is-dark' },
-  'in-development': { label: '开发中', tone: 'is-dev' },
+  online: { label: text('在线', 'Online'), tone: 'is-live' },
+  offline: { label: text('离线', 'Offline'), tone: 'is-dark' },
+  'in-development': { label: text('开发中', 'In development'), tone: 'is-dev' },
 };
 
 /** Catalogue numbers are stable positions in the register, not rankings. */
@@ -23,9 +28,9 @@ const editionsOf = (record: (typeof records)[number]) =>
     : ['JE'];
 
 const tools = [
-  { href: '/lookup', code: 'L', name: '服务器查询', desc: '任意 Java 版服务器的状态、版本与在线人数' },
-  { href: '/records', code: 'R', name: '人数纪录', desc: '在线人数历史曲线、峰值与采样时间' },
-  { href: '/map', code: 'M', name: '存档合并', desc: 'CubeX Lite 一二周目合并后的领地可视化' },
+  { href: '/lookup', code: 'L', name: text('服务器查询', 'Server Lookup'), desc: text('任意 Java 版服务器的状态、版本与在线人数', 'Status, version, and player counts for any Java Edition server') },
+  { href: '/records', code: 'R', name: text('人数纪录', 'Player Records'), desc: text('在线人数历史曲线、峰值与采样时间', 'Player count history, peaks, and sample times') },
+  { href: '/map', code: 'M', name: text('存档合并', 'World Merge'), desc: text('CubeX Lite 一二周目合并后的领地可视化', 'A map of CubeX Lite land claims after the first two seasons were merged') },
 ];
 ---
 
@@ -33,14 +38,14 @@ const tools = [
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">Register</p>
-      <p class="label-cn">共 {records.length} 条 · {trackable} 条可查询</p>
+      <p class="label-cn">{text(`共 ${records.length} 条 · ${trackable} 条可查询`, `${records.length} servers · ${trackable} with live status`)}</p>
     </div>
 
-    <h1 class="display">服务器档案</h1>
+    <h1 class="display">{text('服务器档案', 'Server Archive')}</h1>
 
     <p class="lede">
-      方块叉研究院持续运转的全部线路。最早的条目自 2021 年 11 月起采样至今，
-      状态与在线人数在页面载入时向 mcsrvstat.us 实时查询一次。
+      {text(`方块叉研究院持续运转的全部线路。最早的条目自 2021 年 11 月起采样至今，
+      状态与在线人数在页面载入时向 mcsrvstat.us 实时查询一次。`, `All CubeX Research Institute servers in one archive. Our earliest records date to November 2021. This page checks current status and player counts via mcsrvstat.us when it loads.`)}
     </p>
   </header>
 
@@ -48,7 +53,7 @@ const tools = [
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <h2 id="srv-index" class="label">Index</h2>
-      <p class="label-cn" data-index-note>载入中</p>
+      <p class="label-cn" data-index-note>{text('载入中', 'Loading')}</p>
     </div>
 
     <ol class="index index-srv">
@@ -58,9 +63,9 @@ const tools = [
             <span class="index-no">{record.no}</span>
             <span class="index-name">{record.name}</span>
             <span class="index-sub">{record.subtitle}</span>
-            <span class="index-meta data">{record.ip || '暂未公开'}</span>
+            <span class="index-meta data">{record.ip || text('暂未公开', 'Not public')}</span>
             <span class={`state ${record.state?.tone ?? 'is-dark'}`} data-state>
-              {record.state?.label ?? '未知'}
+              {record.state?.label ?? text('未知', 'Unknown')}
             </span>
             <span class="index-tail data" data-count>—</span>
           </a>
@@ -78,7 +83,7 @@ const tools = [
           <p class="spine-code">SRV</p>
           <p class="spine-no">{record.no}</p>
           <p class={`spine-state state ${record.state?.tone ?? 'is-dark'}`} data-state>
-            {record.state?.label ?? '未知'}
+            {record.state?.label ?? text('未知', 'Unknown')}
           </p>
           <p class="spine-count data" data-count>—</p>
           <p class="spine-tag">{editionsOf(record).join(' · ')}</p>
@@ -97,7 +102,7 @@ const tools = [
               <p class="label">Address</p>
               <div class="row">
                 <code class="row-value data">{record.ip}</code>
-                <button type="button" class="copy" data-copy={record.ip}>复制</button>
+                <button type="button" class="copy" data-copy={record.ip}>{text('复制', 'Copy')}</button>
               </div>
             </div>
           )}
@@ -109,7 +114,7 @@ const tools = [
                 <div class="instance">
                   <p class="instance-name">{instance.name}</p>
                   {instance.addresses.map((address) => {
-                    const text = addressText(address);
+                    const addressValue = addressText(address);
                     const addUrl = bedrockAddUrl(
                       [record.name, address.label].filter(Boolean).join(' '),
                       address,
@@ -118,27 +123,27 @@ const tools = [
                       <div class="row">
                         {address.label && <span class="row-key wide">{address.label}</span>}
                         <span class="row-key">{address.edition}</span>
-                        <code class="row-value data">{text}</code>
+                        <code class="row-value data">{addressValue}</code>
                         {address.versions && <span class="row-note">{address.versions}</span>}
                         {addUrl && (
-                          <a class="row-add" href={addUrl}>立刻游玩</a>
+                          <a class="row-add" href={addUrl}>{text('立刻游玩', 'Play now')}</a>
                         )}
                         {address.edition !== 'BE' && (
-                          <button type="button" class="copy" data-copy={text}>复制</button>
+                          <button type="button" class="copy" data-copy={addressValue}>{text('复制', 'Copy')}</button>
                         )}
                       </div>
                     );
                   })}
                   <dl class="spec">
                     {instance.version && (
-                      <div><dt>服务端</dt><dd class="data">{instance.version}</dd></div>
+                      <div><dt>{text('服务端', 'Server version')}</dt><dd class="data">{instance.version}</dd></div>
                     )}
                     {instance.seed && (
-                      <div><dt>种子</dt><dd class="data">{instance.seed}</dd></div>
+                      <div><dt>{text('种子', 'Seed')}</dt><dd class="data">{instance.seed}</dd></div>
                     )}
                     {instance.mapUrl && (
                       <div>
-                        <dt>网页地图</dt>
+                        <dt>{text('网页地图', 'Web map')}</dt>
                         <dd class="data">
                           <a href={instance.mapUrl} target="_blank" rel="noopener">
                             {instance.mapUrl.replace(/^https?:\/\//, '')} ↗
@@ -181,9 +186,9 @@ const tools = [
           <footer class="record-foot">
             <dl class="foot-meta">
               {record.operators && record.operators.length > 0 && (
-                <div><dt>运营</dt><dd>{record.operators.join('、')}</dd></div>
+                <div><dt>{text('运营', 'Operators')}</dt><dd>{record.operators.join(text('、', ', '))}</dd></div>
               )}
-              <div><dt>标签</dt><dd>{record.tags.join(' / ')}</dd></div>
+              <div><dt>{text('标签', 'Tags')}</dt><dd>{record.tags.join(' / ')}</dd></div>
             </dl>
 
             {record.links && record.links.length > 0 && (
@@ -249,6 +254,7 @@ const tools = [
 </style>
 
 <script>
+  const en = document.documentElement.lang === 'en';
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((button) => {
     button.addEventListener('click', async () => {
       const text = button.getAttribute('data-copy');
@@ -256,7 +262,7 @@ const tools = [
       const original = button.textContent;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = '已复制';
+        button.textContent = (en ? 'Copied' : '已复制');
         setTimeout(() => {
           button.textContent = original;
         }, 1600);
@@ -271,14 +277,14 @@ const tools = [
   );
 
   const note = document.querySelector('[data-index-note]');
-  if (note) note.textContent = probes.size > 0 ? '正在查询…' : '无可查询条目';
+  if (note) note.textContent = probes.size > 0 ? (en ? 'Checking servers…' : '正在查询…') : (en ? 'No servers to check' : '无可查询条目');
 
   let settled = 0;
   const finish = () => {
     settled += 1;
     if (note && settled === probes.size) {
       const live = document.querySelectorAll('.index-link .state.is-live').length;
-      note.textContent = `${live} 条在线 · 已刷新`;
+      note.textContent = (en ? `${live} online · updated` : `${live} 条在线 · 已刷新`);
     }
   };
 
@@ -293,7 +299,7 @@ const tools = [
 
       for (const target of targets) {
         target.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => {
-          el.textContent = online ? '在线' : '离线';
+          el.textContent = online ? (en ? 'Online' : '在线') : (en ? 'Offline' : '离线');
           el.classList.remove('is-live', 'is-dev', 'is-dark');
           el.classList.add(online ? 'is-live' : 'is-dark');
         });
