@@ -1,5 +1,5 @@
 ---
-import { isEnglish } from '../i18n/routing';
+import { isEnglish, localizePath } from '../i18n/routing';
 import { localizedServers } from '../i18n/servers';
 const en = isEnglish(Astro.currentLocale);
 const servers = localizedServers(Astro.currentLocale);
@@ -195,7 +195,7 @@ const tools = [
               <p class="foot-links">
                 {record.links.map((link) => (
                   <a
-                    href={link.url}
+                    href={localizePath(link.url, Astro.currentLocale)}
                     target={link.url.startsWith('/') ? undefined : '_blank'}
                     rel={link.url.startsWith('/') ? undefined : 'noopener'}
                   >{link.label} ↗</a>
@@ -214,7 +214,7 @@ const tools = [
     <ul class="tools">
       {tools.map((tool) => (
         <li>
-          <a href={tool.href}>
+          <a href={localizePath(tool.href, Astro.currentLocale)}>
             <span class="tool-code">{tool.code}</span>
             <span class="tool-name">{tool.name}</span>
             <span class="tool-desc">{tool.desc}</span>

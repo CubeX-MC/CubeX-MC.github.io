@@ -1,0 +1,11 @@
+---
+const en = Astro.currentLocale === 'en';
+import InstituteLayout from '../layouts/InstituteLayout.astro';
+import RecordsInstitute from '../components/RecordsInstitute.astro';
+import Guestbook from '../components/Guestbook.astro';
+---
+
+<InstituteLayout title={en ? 'Player Records · CubeX Research Institute' : '人数纪录 · CubeX 研究院'} section="REC">
+  <RecordsInstitute />
+  <Guestbook />
+</InstituteLayout>

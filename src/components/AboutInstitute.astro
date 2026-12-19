@@ -1,4 +1,8 @@
 ---
+import { historyEnglish } from '../i18n/history';
+const en = Astro.currentLocale === 'en';
+const t = (zh: string, english: string) => en ? english : zh;
+const content = (value: string) => en ? historyEnglish[value] ?? value : value;
 import { timeline } from '../data/timeline';
 import { adminTimeline, adminTimelineSecret } from '../data/members';
 ---
@@ -7,14 +11,14 @@ import { adminTimeline, adminTimelineSecret } from '../data/members';
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">History</p>
-      <p class="label-cn">{timeline.length} 个阶段 · 2021 — 2026</p>
+      <p class="label-cn">{t(`${timeline.length} 个阶段 · 2021 — 2026`, `${timeline.length} chapters · 2021 — 2026`)}</p>
     </div>
 
-    <h1 class="display">我们的故事</h1>
+    <h1 class="display">{t(`我们的故事`, `Our Story`)}</h1>
 
     <p class="lede">
-      从一个社区到多个服务器，从玩家到组织者。这份沿革记录方块叉如何一路走到
-      CubeX 研究院，以及中间那些没有被删掉的部分。
+      {t(`从一个社区到多个服务器，从玩家到组织者。这份沿革记录方块叉如何一路走到
+      CubeX 研究院，以及中间那些没有被删掉的部分。`, `From one community to several servers, and from players to organizers: this is how CubeX Research Institute came to be, at least the parts that survived.`)}
     </p>
   </header>
 
@@ -22,12 +26,12 @@ import { adminTimeline, adminTimelineSecret } from '../data/members';
   <section class="shell block">
     <div class="tick-rule" aria-hidden="true"></div>
     <figure class="plate-figure">
-      <img src="/imgs/commune.png" alt="WolfX Commune 社区的主城景象" loading="lazy" />
+      <img src="/imgs/commune.png" alt={t(`WolfX Commune 社区的主城景象`, `The main town of WolfX Commune`)} loading="lazy" />
       <figcaption>
         <span class="label">Fig. 01</span>
         <span class="figure-text">
-          WolfX Commune — 一切的起点。建筑佬、红石玩家、冒险家和养老玩家在这里第一次聚到一起，
-          这片社区的友谊与文化后来成了 CubeX 诞生的土壤。
+          {t(`WolfX Commune — 一切的起点。建筑佬、红石玩家、冒险家和养老玩家在这里第一次聚到一起，
+          这片社区的友谊与文化后来成了 CubeX 诞生的土壤。`, `WolfX Commune is where it all started. Builders, redstone engineers, adventurers, and casual players came together here, and their friendships laid the groundwork for CubeX.`)}
         </span>
       </figcaption>
     </figure>
@@ -42,11 +46,11 @@ import { adminTimeline, adminTimelineSecret } from '../data/members';
         <li class="chrono-item">
           <div class="chrono-spine">
             <span class="chrono-no">{String(index + 1).padStart(2, '0')}</span>
-            <span class="chrono-year data">{event.year}</span>
+            <span class="chrono-year data">{content(event.year)}</span>
           </div>
           <div class="chrono-body">
-            <h2 class="chrono-title">{event.title}</h2>
-            <p class="chrono-text">{event.description}</p>
+            <h2 class="chrono-title">{content(event.title)}</h2>
+            <p class="chrono-text">{content(event.description)}</p>
           </div>
         </li>
       ))}
@@ -59,14 +63,14 @@ import { adminTimeline, adminTimelineSecret } from '../data/members';
     <details class="appendix">
       <summary>
         <span class="label">Appendix A · Classified</span>
-        <span class="appendix-title">铁打的服务器，流水的管理</span>
-        <span class="appendix-note">CubeX 管理核心更替记录 · {adminTimeline.length} 次</span>
+        <span class="appendix-title">{t(`铁打的服务器，流水的管理`, `The server endures; administrators come and go`)}</span>
+        <span class="appendix-note">{t(`CubeX 管理核心更替记录 · ${adminTimeline.length} 次`, `CubeX leadership timeline · ${adminTimeline.length} entries`)}</span>
       </summary>
       <ol class="ledger">
         {adminTimeline.map((entry, index) => (
           <li>
             <span class="ledger-no data">{String(index + 1).padStart(2, '0')}</span>
-            <span class="ledger-text data">{entry}</span>
+            <span class="ledger-text data">{content(entry)}</span>
           </li>
         ))}
       </ol>
@@ -75,14 +79,14 @@ import { adminTimeline, adminTimelineSecret } from '../data/members';
     <details class="appendix is-redacted">
       <summary>
         <span class="label">Appendix B · Uncensored</span>
-        <span class="appendix-title">真相永远不止一个版本</span>
-        <span class="appendix-note">以下内容不代表本站立场。也许。</span>
+        <span class="appendix-title">{t(`真相永远不止一个版本`, `There is always more than one version of the truth`)}</span>
+        <span class="appendix-note">{t(`以下内容不代表本站立场。也许。`, `The following is a satirical account and does not necessarily reflect this site’s views.`)}</span>
       </summary>
       <ol class="ledger">
         {adminTimelineSecret.map((entry, index) => (
           <li>
             <span class="ledger-no data">{String(index + 1).padStart(2, '0')}</span>
-            <span class="ledger-text">{entry}</span>
+            <span class="ledger-text">{content(entry)}</span>
           </li>
         ))}
       </ol>

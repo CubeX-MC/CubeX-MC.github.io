@@ -1,0 +1,10 @@
+---
+import InstituteLayout from '../layouts/InstituteLayout.astro';
+import CommunityInstitute from '../components/CommunityInstitute.astro';
+import Guestbook from '../components/Guestbook.astro';
+---
+
+<InstituteLayout title={Astro.currentLocale === 'en' ? 'Community Network · CubeX Research Institute' : '社区网络 · CubeX 研究院'} section="COM">
+  <CommunityInstitute />
+  <Guestbook />
+</InstituteLayout>

@@ -2,12 +2,18 @@
 import { projects, projectGroups, type ProjectGroup } from '../data/projects';
 import projectActivity from '../data/projectActivity.json';
 
+import { projectEnglish } from '../i18n/projects';
+
+const locale = Astro.currentLocale ?? 'zh-CN';
+const t = (zh: string, english: string) => locale === 'en' ? english : zh;
+const content = (value: string) => locale === 'en' ? projectEnglish[value] ?? value : value;
+
 const activityByName = new Map(projectActivity.projects.map((a) => [a.name, a]));
 
 const typeLabels: Record<ProjectGroup, string> = {
-  plugin: '插件',
+  plugin: t('插件', 'Plugin'),
   letseries: 'LetMe',
-  platform: '平台',
+  platform: t('平台', 'Platform'),
 };
 
 /** Catalogue numbers follow the register's own order, not the display grouping. */
@@ -26,7 +32,7 @@ const contributors = Array.from(new Set(projects.flatMap((p) => p.contributors))
   a.toLowerCase().localeCompare(b.toLowerCase()),
 );
 
-const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
+const dateFormatter = new Intl.DateTimeFormat(locale, {
   month: '2-digit',
   day: '2-digit',
 });
@@ -35,24 +41,24 @@ const formatDate = (value: string | null | undefined) =>
   value ? dateFormatter.format(new Date(value)) : '—';
 
 const syncedAt = projectActivity.updatedAt
-  ? new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(
+  ? new Intl.DateTimeFormat(locale, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(
       new Date(projectActivity.updatedAt),
     )
-  : '等待同步';
+  : t('等待同步', 'Awaiting sync');
 ---
 
 <article>
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">Register</p>
-      <p class="label-cn">共 {records.length} 项 · {contributors.length} 位贡献者</p>
+      <p class="label-cn">{t(`共 ${records.length} 项 · ${contributors.length} 位贡献者`, `${records.length} projects · ${contributors.length} contributors`)}</p>
     </div>
 
-    <h1 class="display">项目档案</h1>
+    <h1 class="display">{t(`项目档案`, `Project Archive`)}</h1>
 
     <p class="lede">
-      方块叉研究院维护和推进的全部公开项目：服务器插件、LetMe 系列、工具与平台。
-      每项标注贡献者、运行平台、核心能力与仓库入口，更新时间同步自 GitHub。
+      {t(`方块叉研究院维护和推进的全部公开项目：服务器插件、LetMe 系列、工具与平台。
+      每项标注贡献者、运行平台、核心能力与仓库入口，更新时间同步自 GitHub。`, `Explore our public projects: server plugins, the LetMe series, tools, and platforms. Each entry lists contributors, supported platforms, key features, and a repository link. Update dates come from GitHub.`)}
     </p>
   </header>
 
@@ -60,7 +66,7 @@ const syncedAt = projectActivity.updatedAt
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <h2 id="prj-index" class="label">Index</h2>
-      <p class="label-cn">GitHub 同步于 {syncedAt}</p>
+      <p class="label-cn">{t(`GitHub 同步于 ${syncedAt}`, `GitHub sync: ${syncedAt}`)}</p>
     </div>
 
     <ol class="index index-prj">
@@ -69,7 +75,7 @@ const syncedAt = projectActivity.updatedAt
           <a href={`#${record.slug}`} class="index-link">
             <span class="index-no">{record.no}</span>
             <span class="index-name">{record.name}</span>
-            <span class="index-sub">{record.features[0]}</span>
+            <span class="index-sub">{record.features[0] && content(record.features[0])}</span>
             <span class="index-meta">{record.contributors.join(', ')}</span>
             <span class="index-tail">{typeLabels[record.group]}</span>
             <span class="index-tail data">{formatDate(record.activity?.pushedAt)}</span>
@@ -83,10 +89,10 @@ const syncedAt = projectActivity.updatedAt
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <p class="label">Filter</p>
-      <p class="label-cn"><span data-filter-count>{records.length}/{records.length}</span> 项</p>
+      <p class="label-cn"><span data-filter-count>{records.length}/{records.length}</span>{t(' 项', ' projects')}</p>
     </div>
     <div class="filters">
-      <button type="button" class="chip is-on" data-filter-clear aria-pressed="true">全部</button>
+      <button type="button" class="chip is-on" data-filter-clear aria-pressed="true">{t(`全部`, `All`)}</button>
       {contributors.map((name) => (
         <button type="button" class="chip" data-filter={name} aria-pressed="false">{name}</button>
       ))}
@@ -99,9 +105,9 @@ const syncedAt = projectActivity.updatedAt
       <div class="block-head">
         <div>
           <p class="label">{group.kicker}</p>
-          <h2 class="block-title">{group.title}</h2>
+          <h2 class="block-title">{content(group.title)}</h2>
         </div>
-        <p class="block-note">{group.description}</p>
+        <p class="block-note">{content(group.description)}</p>
       </div>
 
       <div class="entries">
@@ -121,21 +127,21 @@ const syncedAt = projectActivity.updatedAt
             <div class="entry-body">
               <div class="entry-head">
                 <h3 class="entry-name">{record.name}</h3>
-                <span class="entry-date data">更新 {formatDate(record.activity?.pushedAt)}</span>
+                <span class="entry-date data">{t(`更新 ${formatDate(record.activity?.pushedAt)}`, `Updated ${formatDate(record.activity?.pushedAt)}`)}</span>
               </div>
 
-              <p class="entry-desc">{record.description}</p>
+              <p class="entry-desc">{content(record.description)}</p>
 
               <dl class="spec">
-                <div><dt>平台</dt><dd>{record.platforms.join(' / ')}</dd></div>
-                <div><dt>能力</dt><dd>{record.features.join(' · ')}</dd></div>
-                <div><dt>贡献</dt><dd>{record.contributors.join('、')}</dd></div>
-                <div><dt>仓库</dt><dd class="data">{record.repository}</dd></div>
+                <div><dt>{t(`平台`, `Platform`)}</dt><dd>{record.platforms.map(content).join(' / ')}</dd></div>
+                <div><dt>{t(`能力`, `Features`)}</dt><dd>{record.features.map(content).join(' · ')}</dd></div>
+                <div><dt>{t(`贡献`, `Contributors`)}</dt><dd>{record.contributors.join(t('、', ', '))}</dd></div>
+                <div><dt>{t(`仓库`, `Repository`)}</dt><dd class="data">{record.repository}</dd></div>
               </dl>
 
               <p class="foot-links">
                 {record.links.map((link) => (
-                  <a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a>
+                  <a href={link.url} target="_blank" rel="noopener">{content(link.label)} ↗</a>
                 ))}
               </p>
             </div>
@@ -143,7 +149,7 @@ const syncedAt = projectActivity.updatedAt
         ))}
       </div>
 
-      <p class="empty" data-empty hidden>没有匹配当前筛选的项目。</p>
+      <p class="empty" data-empty hidden>{t(`没有匹配当前筛选的项目。`, `No projects match the current filters.`)}</p>
     </section>
   ))}
 </article>

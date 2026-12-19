@@ -1,10 +1,15 @@
 ---
-import targets from '../data/serverRecordTargets.json';
+const locale = Astro.currentLocale ?? 'zh-CN';
+const en = locale === 'en';
+const t = (zh: string, english: string) => en ? english : zh;
+import rawTargets from '../data/serverRecordTargets.json';
+
+const targets = rawTargets.map((target) => ({ ...target, name: en && target.name === '清屿服' ? 'QingYu' : target.name }));
 import recordsData from '../data/serverRecords.json';
 
 const formatDateTime = (value: string | null) => {
-  if (!value) return '等待采样';
-  return new Intl.DateTimeFormat('zh-CN', {
+  if (!value) return t('等待采样', 'Awaiting samples');
+  return new Intl.DateTimeFormat(locale, {
     timeZone: 'Asia/Shanghai',
     month: '2-digit',
     day: '2-digit',
@@ -14,7 +19,7 @@ const formatDateTime = (value: string | null) => {
   }).format(new Date(value));
 };
 
-const updatedAt = recordsData.updatedAt ? formatDateTime(recordsData.updatedAt) : '等待第一次纪录';
+const updatedAt = recordsData.updatedAt ? formatDateTime(recordsData.updatedAt) : t('等待第一次纪录', 'Awaiting the first record');
 
 const chartPalette = ['#c4713a', '#5fbe86', '#7fa3c4', '#a78bd0'];
 const chartTargets = targets.map((target, index) => ({
@@ -29,7 +34,7 @@ const peaks = targets.map((target) => {
     id: target.id,
     name: target.name,
     peak: entry?.record?.players ?? 0,
-    at: entry?.record?.at ? formatDateTime(entry.record.at) : '等待采样',
+    at: entry?.record?.at ? formatDateTime(entry.record.at) : t('等待采样', 'Awaiting samples'),
   };
 });
 ---
@@ -38,14 +43,14 @@ const peaks = targets.map((target) => {
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">Instrument · R</p>
-      <p class="label-cn">MC百科找服玩 / mcsrvstat.us · {updatedAt}</p>
+      <p class="label-cn">{t('MC百科找服玩', 'MCMod server list')} / mcsrvstat.us · {updatedAt}</p>
     </div>
 
-    <h1 class="display-sm">人数纪录</h1>
+    <h1 class="display-sm">{t(`人数纪录`, `Player Records`)}</h1>
 
     <p class="lede">
-      在线人数的长期观测记录，由 GitHub Actions 每 30 分钟采样一次并提交回本仓库。
-      拖动下方的总览条可以选择区间。
+      {t(`在线人数的长期观测记录，由 GitHub Actions 每 30 分钟采样一次并提交回本仓库。
+      拖动下方的总览条可以选择区间。`, `GitHub Actions samples player counts every 30 minutes and commits the results to this repository. Drag across the overview below to select a time range.`)}
     </p>
   </header>
 
@@ -58,8 +63,8 @@ const peaks = targets.map((target) => {
           <div class="index-link">
             <span class="index-no">{String(index + 1).padStart(2, '0')}</span>
             <span class="index-name">{entry.name}</span>
-            <span class="index-meta">历史最高</span>
-            <span class="index-tail data">{entry.peak} 人</span>
+            <span class="index-meta">{t(`历史最高`, `All-time peak`)}</span>
+            <span class="index-tail data">{t(`${entry.peak} 人`, `${entry.peak} players`)}</span>
             <span class="index-tail data">{entry.at}</span>
           </div>
         </li>
@@ -79,7 +84,7 @@ const peaks = targets.map((target) => {
     <div class="block-head">
       <div>
         <p class="label">Figure · Online</p>
-        <h2 class="block-title">在线人数历史曲线</h2>
+        <h2 class="block-title">{t(`在线人数历史曲线`, `Player Count History`)}</h2>
       </div>
       <div class="series" data-server-options>
         {chartTargets.map((target, index) => (
@@ -100,8 +105,8 @@ const peaks = targets.map((target) => {
     </div>
 
     <div class="chart-foot">
-      <p class="data" data-history-window>选择区间</p>
-      <p class="data" data-history-meta>载入中</p>
+      <p class="data" data-history-window>{t(`选择区间`, `Select a range`)}</p>
+      <p class="data" data-history-meta>{t(`载入中`, `Loading`)}</p>
     </div>
   </section>
 </article>
@@ -218,6 +223,8 @@ const peaks = targets.map((target) => {
 </style>
 
 <script>
+  const locale = document.documentElement.lang;
+  const t = (zh: string, english: string) => locale === 'en' ? english : zh;
   const chartRoot = document.querySelector('[data-history-chart]');
   const canvas = chartRoot?.querySelector('[data-history-canvas]');
   const overview = chartRoot?.querySelector('[data-history-overview]');
@@ -227,7 +234,7 @@ const peaks = targets.map((target) => {
   const optionButtons = chartRoot?.querySelectorAll('[data-server-option]');
   const seriesScript = chartRoot?.querySelector('[data-history-series]');
 
-  const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
     timeZone: 'Asia/Shanghai',
     year: 'numeric',
     month: '2-digit',
@@ -327,9 +334,9 @@ const peaks = targets.map((target) => {
     if (visiblePoints.length === 0) {
       context.fillStyle = 'rgba(255,255,255,0.28)';
       context.font = '14px sans-serif';
-      context.fillText('暂无曲线数据', 20, 34);
-      setMeta('暂无数据');
-      setWindowLabel('选择区间');
+      context.fillText(t('暂无曲线数据', 'No chart data yet'), 20, 34);
+      setMeta(t('暂无数据', 'No data yet'));
+      setWindowLabel(t('选择区间', 'Select a range'));
       return;
     }
 
@@ -381,7 +388,7 @@ const peaks = targets.map((target) => {
     context.fillText(endLabel, Math.max(padding.left, width - padding.right - 88), height - 10);
 
     const peak = visiblePoints.reduce((best, point) => (point[1] > best[1] ? point : best), visiblePoints[0]);
-    setMeta(`${series.name} · ${visiblePoints.length.toLocaleString()} 个点 · 区间最高 ${peak[1]} 人`);
+    setMeta(`${series.name} · ${t(`${visiblePoints.length.toLocaleString()} 个点 · 区间最高 ${peak[1]} 人`, `${visiblePoints.length.toLocaleString(locale)} samples · peak ${peak[1]} players`)}`);
     setWindowLabel(`${formatPointDate(rangeStart)} - ${formatPointDate(rangeEnd)}`);
   };
 
@@ -406,7 +413,7 @@ const peaks = targets.map((target) => {
     if (!series || series.points.length === 0) {
       context.fillStyle = 'rgba(255,255,255,0.28)';
       context.font = '12px sans-serif';
-      context.fillText('暂无历史采样', 16, 28);
+      context.fillText(t('暂无历史采样', 'No historical samples yet'), 16, 28);
       return;
     }
 
@@ -475,7 +482,7 @@ const peaks = targets.map((target) => {
     if (!point) return;
 
     tooltip.classList.remove('hidden');
-    tooltip.innerHTML = `<p style="margin:0">${formatPointDate(point[0])}</p><p style="margin:4px 0 0;color:${series.color}">${series.name} · ${point[1]} 人在线</p>`;
+    tooltip.innerHTML = `<p style="margin:0">${formatPointDate(point[0])}</p><p style="margin:4px 0 0;color:${series.color}">${series.name} · ${t(`${point[1]} 人在线`, `${point[1]} players online`)}</p>`;
     tooltip.style.left = `${Math.min(rect.width - 150, Math.max(8, event.clientX - rect.left + 12))}px`;
     tooltip.style.top = `${Math.max(8, event.clientY - rect.top - 48)}px`;
   });
@@ -581,7 +588,7 @@ const peaks = targets.map((target) => {
       resetBrush(getSelectedSeries());
       drawAll();
     } catch {
-      setMeta('历史曲线载入失败');
+      setMeta(t('历史曲线载入失败', 'Could not load player count history'));
     }
   };
 

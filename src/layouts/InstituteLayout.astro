@@ -132,10 +132,10 @@ const alternateLocale = en ? 'zh-CN' : 'en';
             {text('本站是一份持续更新的观测记录，服务器状态每 30 分钟自动采样一次。', 'We keep a running record of server activity, with automated samples every 30 minutes.')}
           </p>
           <p class="colophon-links">
-            <a href="/lookup">{text('服务器查询', 'Server lookup')}</a>
-            <a href="/records">{text('人数纪录', 'Player records')}</a>
-            <a href="/map">{text('存档合并', 'World merge')}</a>
-            <a href="/about">{text('故事', 'Our story')}</a>
+            <a href={link('/lookup')}>{text('服务器查询', 'Server lookup')}</a>
+            <a href={link('/records')}>{text('人数纪录', 'Player records')}</a>
+            <a href={link('/map')}>{text('存档合并', 'World merge')}</a>
+            <a href={link('/about')}>{text('故事', 'Our story')}</a>
           </p>
         </div>
         <dl class="colophon-meta">

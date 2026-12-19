@@ -1,47 +1,51 @@
 ---
+import { memberEnglish } from '../i18n/members';
+const en = Astro.currentLocale === 'en';
+const t = (zh: string, english: string) => en ? english : zh;
+const content = (value: string) => en ? memberEnglish[value] ?? value : value;
 import { people } from '../data/members';
 
 const coreLinks = [
-  { code: 'DC', name: '研究院 Discord', desc: '核心组织交流', url: 'https://discord.gg/7tJeSZPZgv' },
-  { code: 'GH', name: 'GitHub', desc: 'CubeX-MC 组织', url: 'https://github.com/CubeX-MC' },
-  { code: 'MR', name: 'Modrinth', desc: 'CubeX 组织页面', url: 'https://modrinth.com/organization/cubexmc' },
-  { code: 'DS', name: 'Discussions', desc: 'GitHub 讨论区', url: 'https://github.com/CubeX-MC/CubeX-MC.github.io/discussions' },
-  { code: 'LS', name: 'LetSeries', desc: 'LetMe 系列 GitHub', url: 'https://github.com/LetSeries' },
-  { code: 'LW', name: 'LetSeries 官网', desc: 'letseries.github.io', url: 'https://letseries.github.io/' },
+  { code: 'DC', name: t('研究院 Discord', 'Institute Discord'), desc: t('核心组织交流', 'Main organization chat'), url: 'https://discord.gg/7tJeSZPZgv' },
+  { code: 'GH', name: 'GitHub', desc: t('CubeX-MC 组织', 'CubeX-MC organization'), url: 'https://github.com/CubeX-MC' },
+  { code: 'MR', name: 'Modrinth', desc: t('CubeX 组织页面', 'CubeX organization page'), url: 'https://modrinth.com/organization/cubexmc' },
+  { code: 'DS', name: 'Discussions', desc: t('GitHub 讨论区', 'GitHub discussions'), url: 'https://github.com/CubeX-MC/CubeX-MC.github.io/discussions' },
+  { code: 'LS', name: 'LetSeries', desc: t('LetMe 系列 GitHub', 'LetMe series on GitHub'), url: 'https://github.com/LetSeries' },
+  { code: 'LW', name: t('LetSeries 官网', 'LetSeries website'), desc: 'letseries.github.io', url: 'https://letseries.github.io/' },
 ];
 
 const qqCategories = [
   {
-    title: '服务器群',
+    title: t('服务器群', 'Server groups'),
     groups: [
-      { name: 'CubeX 服务器群', value: '470579814', href: 'https://jq.qq.com/?_wv=1027&k=g38XNewm', note: '主入口' },
-      { name: 'CubeX ELite 内测群', value: '835031357', note: 'RPG 内测' },
-      { name: '清屿服交流群', value: '1102137231', note: '生电服 · 绑定后自动改名片' },
+      { name: t('CubeX 服务器群', 'CubeX server group'), value: '470579814', href: 'https://jq.qq.com/?_wv=1027&k=g38XNewm', note: t('主入口', 'Main group') },
+      { name: t('CubeX ELite 内测群', 'CubeX ELite beta group'), value: '835031357', note: t('RPG 内测', 'RPG beta') },
+      { name: t('清屿服交流群', 'QingYu chat'), value: '1102137231', note: t('生电服 · 绑定后自动改名片', 'Technical survival · nicknames update after linking accounts') },
     ],
   },
   {
-    title: '运营与反馈',
+    title: t('运营与反馈', 'Operations and feedback'),
     groups: [
-      { name: 'CubeX 开服群', value: '614479400', note: '运营讨论' },
-      { name: 'CubeX 玩家代表群', value: '261026870', note: '玩家反馈' },
+      { name: t('CubeX 开服群', 'CubeX operations group'), value: '614479400', note: t('运营讨论', 'Operations discussion') },
+      { name: t('CubeX 玩家代表群', 'CubeX player representatives'), value: '261026870', note: t('玩家反馈', 'Player feedback') },
     ],
   },
   {
-    title: '社区与友邻',
+    title: t('社区与友邻', 'Communities and neighbors'),
     groups: [
-      { name: 'CubeX 社区群', value: '296590378', note: '一周目 Commune 社区' },
-      { name: 'WolfX 社区群', value: '801731569', note: '起源社区' },
-      { name: '云湖边社区群', value: '766910766', note: '友邻社区' },
-      { name: 'Eutopia 社区', value: '894099870', note: '友邻社区' },
-      { name: 'CubeX 吵架群', value: '713832786', note: '慎入' },
+      { name: t('CubeX 社区群', 'CubeX community group'), value: '296590378', note: t('一周目 Commune 社区', 'Season One Commune community') },
+      { name: t('WolfX 社区群', 'WolfX community group'), value: '801731569', note: t('起源社区', 'Original community') },
+      { name: t('云湖边社区群', 'Yunhubian community group'), value: '766910766', note: t('友邻社区', 'Neighboring community') },
+      { name: t('Eutopia 社区', 'Eutopia community'), value: '894099870', note: t('友邻社区', 'Neighboring community') },
+      { name: t('CubeX 吵架群', 'CubeX debate group'), value: '713832786', note: t('慎入', 'Enter at your own risk') },
     ],
   },
 ];
 
 const platformLinks = [
-  { code: 'TG', name: 'Telegram', desc: 'CubeX 服务器频道', url: 'https://t.me/cbxmc' },
-  { code: 'DC', name: 'CubeX Discord', desc: '服务器社区', url: 'https://discord.gg/QWKcSZFert' },
-  { code: 'BL', name: 'Bilibili', desc: 'CubeX 官方', url: 'https://space.bilibili.com/3546921981446556' },
+  { code: 'TG', name: 'Telegram', desc: t('CubeX 服务器频道', 'CubeX server channel'), url: 'https://t.me/cbxmc' },
+  { code: 'DC', name: 'CubeX Discord', desc: t('服务器社区', 'Server community'), url: 'https://discord.gg/QWKcSZFert' },
+  { code: 'BL', name: 'Bilibili', desc: t('CubeX 官方', 'Official CubeX account'), url: 'https://space.bilibili.com/3546921981446556' },
 ];
 
 const groupCount = qqCategories.reduce((total, c) => total + c.groups.length, 0);
@@ -64,14 +68,14 @@ const coreCount = people.find((s) => s.variant === 'core')?.members.length ?? 0;
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">Directory</p>
-      <p class="label-cn">{coreCount} 位成员 · {totalPeople} 人收录 · {groupCount} 个群</p>
+      <p class="label-cn">{t(`${coreCount} 位成员 · ${totalPeople} 人收录 · ${groupCount} 个群`, `${coreCount} members · ${totalPeople} profiles · ${groupCount} groups`)}</p>
     </div>
 
-    <h1 class="display">社区网络</h1>
+    <h1 class="display">{t(`社区网络`, `Community Network`)}</h1>
 
     <p class="lede">
-      CubeX 不只是一个服务器名，而是由服务器、项目、成员、历史和聊天入口交织成的研究院品牌。
-      这里合并了社区入口与成员索引，方便新玩家找组织，也方便老玩家回来看谁还在做事。
+      {t(`CubeX 不只是一个服务器名，而是由服务器、项目、成员、历史和聊天入口交织成的研究院品牌。
+      这里合并了社区入口与成员索引，方便新玩家找组织，也方便老玩家回来看谁还在做事。`, `CubeX is more than a server name. The Institute brings together our servers, projects, people, and history. Use this directory to find a group or see what members are working on.`)}
     </p>
   </header>
 
@@ -96,9 +100,9 @@ const coreCount = people.find((s) => s.variant === 'core')?.members.length ?? 0;
     <div class="block-head">
       <div>
         <p class="label">Chat</p>
-        <h2 class="block-title">聊天入口</h2>
+        <h2 class="block-title">{t(`聊天入口`, `Chat Groups`)}</h2>
       </div>
-      <p class="block-note">按用途分类。没有加入链接的群请在 QQ 内搜索群号。</p>
+      <p class="block-note">{t(`按用途分类。没有加入链接的群请在 QQ 内搜索群号。`, `Groups are organized by purpose. If there is no join link, search for the group number in QQ.`)}</p>
     </div>
 
     <div class="qq">
@@ -112,7 +116,7 @@ const coreCount = people.find((s) => s.variant === 'core')?.members.length ?? 0;
                 <code class="data qq-no">{group.value}</code>
                 <span class="row-note">{group.note}</span>
                 {group.href && (
-                  <a href={group.href} target="_blank" rel="noopener" class="row-action">加入 ↗</a>
+                  <a href={group.href} target="_blank" rel="noopener" class="row-action">{t(`加入 ↗`, `Join ↗`)}</a>
                 )}
               </li>
             ))}
@@ -143,9 +147,9 @@ const coreCount = people.find((s) => s.variant === 'core')?.members.length ?? 0;
       <div class="block-head">
         <div>
           <p class="label">{section.variant === 'core' ? 'Members' : 'Contributors'}</p>
-          <h2 class="block-title">{section.title}</h2>
+          <h2 class="block-title">{content(section.title)}</h2>
         </div>
-        <p class="block-note">{section.description}</p>
+        <p class="block-note">{content(section.description)}</p>
       </div>
 
       <div class="people">
@@ -157,15 +161,15 @@ const coreCount = people.find((s) => s.variant === 'core')?.members.length ?? 0;
                 <h3 class="person-name">{member.name}</h3>
                 {member.badge && <span class="state is-mark">{member.badge}</span>}
               </div>
-              <p class="person-role">{member.role}</p>
+              <p class="person-role">{content(member.role)}</p>
               {member.aliases && member.aliases.length > 0 && (
-                <p class="person-alias">又称 {member.aliases.join(' · ')}</p>
+                <p class="person-alias">{t(`又称 `, `Also known as `)}{member.aliases.join(' · ')}</p>
               )}
-              <p class="person-desc">{member.description}</p>
+              <p class="person-desc">{content(member.description)}</p>
               {member.links && member.links.length > 0 && (
                 <p class="foot-links">
                   {member.links.map((link) => (
-                    <a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a>
+                    <a href={link.url} target="_blank" rel="noopener">{content(link.label)} ↗</a>
                   ))}
                 </p>
               )}

@@ -1,23 +1,25 @@
 ---
-import { servers } from '../data/servers';
+const locale = Astro.currentLocale ?? 'zh-CN';
+const en = locale === 'en';
+const t = (zh: string, english: string) => en ? english : zh;
+import { localizedServers } from '../i18n/servers';
 
-const knownServers = servers.filter((server) => server.ip);
+const knownServers = localizedServers(locale).filter((server) => server.ip);
 ---
 
 <article>
   <header class="shell plate">
     <div class="plate-head">
       <p class="label">Instrument · L</p>
-      <p class="label-cn">数据来源 mcsrvstat.us</p>
+      <p class="label-cn">{t(`数据来源 mcsrvstat.us`, `Source: mcsrvstat.us`)}</p>
     </div>
 
-    <h1 class="display-sm">服务器查询</h1>
+    <h1 class="display-sm">{t(`服务器查询`, `Server Lookup`)}</h1>
 
-    <p class="epigraph">有些逼服还活着，而有些逼服已经死了</p>
+    <p class="epigraph">{t(`有些逼服还活着，而有些逼服已经死了`, `Some servers are still kicking. Others are long gone.`)}</p>
 
     <p class="lede">
-      查询任意 Java 版 Minecraft 服务器的在线状态、版本、MOTD 与人数。
-      输入域名或 <code class="data">地址:端口</code> 均可。
+      {t('查询任意 Java 版 Minecraft 服务器的在线状态、版本、MOTD 与人数。输入域名或 ', 'Check the status, version, MOTD, and player count of any Minecraft Java Edition server. Enter a hostname or ')}<code class="data">{t(`地址:端口`, `address:port`)}</code>{t(` 均可。`, `.`)}
     </p>
   </header>
 
@@ -25,11 +27,11 @@ const knownServers = servers.filter((server) => server.ip);
     <div class="tick-rule" aria-hidden="true"></div>
     <div class="index-head">
       <p class="label">Query</p>
-      <p class="state is-dark" data-lookup-state>待查询</p>
+      <p class="state is-dark" data-lookup-state>{t(`待查询`, `Ready`)}</p>
     </div>
 
     <form class="lookup-form" data-lookup-form>
-      <label class="visually-hidden" for="lookup-input">服务器地址</label>
+      <label class="visually-hidden" for="lookup-input">{t(`服务器地址`, `Server address`)}</label>
       <input
         id="lookup-input"
         name="server"
@@ -41,7 +43,7 @@ const knownServers = servers.filter((server) => server.ip);
         placeholder="play.cubexmc.org"
         data-lookup-input
       />
-      <button type="submit">查询</button>
+      <button type="submit">{t(`查询`, `Look up`)}</button>
     </form>
 
     <div class="presets">
@@ -52,7 +54,7 @@ const knownServers = servers.filter((server) => server.ip);
     </div>
 
     <div class="result" data-lookup-result>
-      <p class="result-idle">输入地址后开始查询 · MOTD · Version · Players</p>
+      <p class="result-idle">{t(`输入地址后开始查询 · MOTD · Version · Players`, `Enter an address to check · MOTD · Version · Players`)}</p>
     </div>
   </section>
 </article>
@@ -261,6 +263,8 @@ const knownServers = servers.filter((server) => server.ip);
 </style>
 
 <script>
+  const locale = document.documentElement.lang;
+  const t = (zh: string, english: string) => locale === 'en' ? english : zh;
   const panel = document.querySelector('[data-lookup-panel]');
   const form = document.querySelector('[data-lookup-form]');
   const input = document.querySelector('[data-lookup-input]');
@@ -289,29 +293,29 @@ const knownServers = servers.filter((server) => server.ip);
     if (!result) return;
 
     if (!data.online) {
-      setState('离线', 'is-dark');
+      setState(t('离线', 'Offline'), 'is-dark');
       result.innerHTML = `
         <div class="res-head">
           <div class="res-icon"></div>
           <div>
             <p class="res-addr">${escapeHtml(ip)}</p>
-            <p class="res-sub">该地址当前无法连接。</p>
+            <p class="res-sub">${t('该地址当前无法连接。', 'This address is currently unreachable.')}</p>
           </div>
         </div>
-        <button type="button" class="res-copy" data-copy-lookup="${escapeHtml(ip)}">复制地址</button>
+        <button type="button" class="res-copy" data-copy-lookup="${escapeHtml(ip)}">${t('复制地址', 'Copy address')}</button>
       `;
       return;
     }
 
     const motd = data.motd?.clean?.filter(Boolean).join(' ') || '';
-    const version = data.version || data.protocol?.name || '未知';
+    const version = data.version || data.protocol?.name || t('未知', 'Unknown');
     const online = data.players?.online ?? 0;
     const max = data.players?.max ?? 0;
     const icon = data.icon
       ? `<img class="res-icon" src="${escapeHtml(data.icon)}" alt="" />`
       : '<div class="res-icon"></div>';
 
-    setState('在线', 'is-live');
+    setState(t('在线', 'Online'), 'is-live');
     result.innerHTML = `
       <div class="res-head">
         ${icon}
@@ -325,28 +329,28 @@ const knownServers = servers.filter((server) => server.ip);
         <div><dt>Version</dt><dd>${escapeHtml(version)}</dd></div>
         <div><dt>Address</dt><dd>${escapeHtml(ip)}</dd></div>
       </dl>
-      <button type="button" class="res-copy" data-copy-lookup="${escapeHtml(ip)}">复制地址</button>
+      <button type="button" class="res-copy" data-copy-lookup="${escapeHtml(ip)}">${t('复制地址', 'Copy address')}</button>
     `;
   };
 
   const lookup = async (rawIp) => {
     const ip = rawIp.trim();
     if (!ip) {
-      setState('待查询', 'is-dark');
-      renderMessage('请输入服务器地址。', '例如 play.cubexmc.org 或 202.189.10.108:20577');
+      setState(t('待查询', 'Ready'), 'is-dark');
+      renderMessage(t('请输入服务器地址。', 'Enter a server address.'), t('例如 play.cubexmc.org 或 202.189.10.108:20577', 'For example, play.cubexmc.org or 202.189.10.108:20577'));
       return;
     }
 
-    setState('查询中', 'is-dev');
-    renderMessage('正在查询…', ip);
+    setState(t('查询中', 'Checking'), 'is-dev');
+    renderMessage(t('正在查询…', 'Checking…'), ip);
 
     try {
       const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}`);
       if (!res.ok) throw new Error('API returned an error');
       renderStatus(ip, await res.json());
     } catch {
-      setState('失败', 'is-mark');
-      renderMessage('查询失败。', '暂时无法连接到状态接口，稍后再试。');
+      setState(t('失败', 'Failed'), 'is-mark');
+      renderMessage(t('查询失败。', 'Lookup failed.'), t('暂时无法连接到状态接口，稍后再试。', 'The status service is unavailable. Try again later.'));
     }
   };
 
@@ -370,7 +374,7 @@ const knownServers = servers.filter((server) => server.ip);
     try {
       await navigator.clipboard.writeText(ip);
       const original = target.textContent;
-      target.textContent = '已复制';
+      target.textContent = t('已复制', 'Copied');
       setTimeout(() => {
         target.textContent = original;
       }, 1600);
