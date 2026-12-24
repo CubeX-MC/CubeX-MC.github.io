@@ -1,12 +1,39 @@
 {
-  "updatedAt": "2026-12-23T22:21:11.439Z",
+  "updatedAt": "2026-12-24T03:52:59.014Z",
   "projects": [
+    {
+      "name": "RuleGems",
+      "repository": "CubeX-MC/RuleGems",
+      "url": "https://github.com/CubeX-MC/RuleGems",
+      "description": "An experimental plugin for server management",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-24T03:00:50Z",
+      "updatedAt": "2026-10-04T01:18:26Z"
+    },
+    {
+      "name": "Regions",
+      "repository": "CubeX-MC/Regions",
+      "url": "https://github.com/CubeX-MC/Regions",
+      "description": "CubeX Regions - 区域管理插件(模板、模式与裁判队)",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-24T02:56:51Z",
+      "updatedAt": "2026-10-13T13:09:42Z"
+    },
+    {
+      "name": "Contract",
+      "repository": "CubeX-MC/Contract",
+      "url": "https://github.com/CubeX-MC/Contract",
+      "description": null,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-24T02:37:11Z",
+      "updatedAt": "2026-10-04T01:18:18Z"
+    },
     {
       "name": "Clarity",
       "repository": "CubeX-MC/Clarity",
       "url": "https://github.com/CubeX-MC/Clarity",
       "description": "CubeX Clarity - 属性清理插件(清除 Adapt 遗留 modifier)",
-      "defaultBranch": "monorepo-sync",
+      "defaultBranch": "main",
       "pushedAt": "2026-12-22T20:10:38Z",
       "updatedAt": "2026-06-05T01:08:36Z"
     },
@@ -27,33 +54,6 @@
       "defaultBranch": "main",
       "pushedAt": "2026-12-22T20:10:31Z",
       "updatedAt": "2026-10-04T01:18:21Z"
-    },
-    {
-      "name": "MountLicense",
-      "repository": "CubeX-MC/MountLicense",
-      "url": "https://github.com/CubeX-MC/MountLicense",
-      "description": null,
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T20:10:27Z",
-      "updatedAt": "2026-10-04T01:18:14Z"
-    },
-    {
-      "name": "RuleGems",
-      "repository": "CubeX-MC/RuleGems",
-      "url": "https://github.com/CubeX-MC/RuleGems",
-      "description": "An experimental plugin for server management",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T20:10:24Z",
-      "updatedAt": "2026-10-04T01:18:26Z"
-    },
-    {
-      "name": "Metro",
-      "repository": "CubeX-MC/Metro",
-      "url": "https://github.com/CubeX-MC/Metro",
-      "description": "minecraft metro system",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T20:10:21Z",
-      "updatedAt": "2026-11-08T13:49:25Z"
     }
   ]
 }
