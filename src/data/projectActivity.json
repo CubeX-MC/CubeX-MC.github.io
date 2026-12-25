@@ -1,14 +1,50 @@
 {
-  "updatedAt": "2026-12-24T22:16:32.237Z",
+  "updatedAt": "2026-12-25T03:38:44.137Z",
   "projects": [
+    {
+      "name": "EcoBalancer",
+      "repository": "CubeX-MC/EcoBalancer",
+      "url": "https://github.com/CubeX-MC/EcoBalancer",
+      "description": "Brutal punishment toward inactive players of CubeX",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-25T03:04:04Z",
+      "updatedAt": "2026-10-04T01:18:21Z"
+    },
+    {
+      "name": "Metro",
+      "repository": "CubeX-MC/Metro",
+      "url": "https://github.com/CubeX-MC/Metro",
+      "description": "minecraft metro system",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-25T03:04:03Z",
+      "updatedAt": "2026-11-08T13:49:25Z"
+    },
     {
       "name": "RuleGems",
       "repository": "CubeX-MC/RuleGems",
       "url": "https://github.com/CubeX-MC/RuleGems",
       "description": "An experimental plugin for server management",
       "defaultBranch": "main",
-      "pushedAt": "2026-12-24T03:00:50Z",
+      "pushedAt": "2026-12-25T03:04:03Z",
       "updatedAt": "2026-10-04T01:18:26Z"
+    },
+    {
+      "name": "Contract",
+      "repository": "CubeX-MC/Contract",
+      "url": "https://github.com/CubeX-MC/Contract",
+      "description": null,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-25T03:04:03Z",
+      "updatedAt": "2026-10-04T01:18:18Z"
+    },
+    {
+      "name": "MountLicense",
+      "repository": "CubeX-MC/MountLicense",
+      "url": "https://github.com/CubeX-MC/MountLicense",
+      "description": null,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-25T03:04:02Z",
+      "updatedAt": "2026-10-04T01:18:14Z"
     },
     {
       "name": "Regions",
@@ -18,42 +54,6 @@
       "defaultBranch": "main",
       "pushedAt": "2026-12-24T02:56:51Z",
       "updatedAt": "2026-10-13T13:09:42Z"
-    },
-    {
-      "name": "Contract",
-      "repository": "CubeX-MC/Contract",
-      "url": "https://github.com/CubeX-MC/Contract",
-      "description": null,
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-24T02:37:11Z",
-      "updatedAt": "2026-10-04T01:18:18Z"
-    },
-    {
-      "name": "Clarity",
-      "repository": "CubeX-MC/Clarity",
-      "url": "https://github.com/CubeX-MC/Clarity",
-      "description": "CubeX Clarity - 属性清理插件(清除 Adapt 遗留 modifier)",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T20:10:38Z",
-      "updatedAt": "2026-06-05T01:08:36Z"
-    },
-    {
-      "name": "Railway",
-      "repository": "CubeX-MC/Railway",
-      "url": "https://github.com/CubeX-MC/Railway",
-      "description": "minecraft metro system",
-      "defaultBranch": "railway",
-      "pushedAt": "2026-12-22T20:10:34Z",
-      "updatedAt": "2026-06-01T01:03:56Z"
-    },
-    {
-      "name": "EcoBalancer",
-      "repository": "CubeX-MC/EcoBalancer",
-      "url": "https://github.com/CubeX-MC/EcoBalancer",
-      "description": "Brutal punishment toward inactive players of CubeX",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T20:10:31Z",
-      "updatedAt": "2026-10-04T01:18:21Z"
     }
   ]
 }
