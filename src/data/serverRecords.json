@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:57:17.422Z",
+  "updatedAt": "2026-12-26T10:47:53.720Z",
   "source": "mcmod.cn + mcsrvstat.us",
   "servers": {
     "cubex-lite": {
@@ -2571,8 +2571,8 @@
         },
         {
           "date": "2026-12-26",
-          "peak": 0,
-          "at": "2026-12-26T03:57:17.422Z",
+          "peak": 1,
+          "at": "2026-12-26T10:47:53.720Z",
           "max": 2026,
           "version": "Leaf 26.2"
         }
